@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.productcalculation.ProductController" stylesheets="@style.css">
+
+    <top>
+        <Label text="Вхідна інформація"
+               styleClass="title"/>
+    </top>
+
+    <center>
+        <TableView fx:id="productTable">
+
+            <columns>
+                <TableColumn fx:id="idColumn" text="ID"/>
+                <TableColumn fx:id="nameColumn" text="Продукція"/>
+                <TableColumn fx:id="materialsColumn" text="Сировина та основні матеріали"/>
+                <TableColumn fx:id="extraMaterialsColumn" text="Допоміжні матеріали"/>
+                <TableColumn fx:id="wasteColumn" text="Зворотні відходи"/>
+                <TableColumn fx:id="salaryMainColumn" text="Основна з/п (грн)"/>
+                <TableColumn fx:id="salaryExtraColumn" text="Додаткова з/п (грн)"/>
+                <TableColumn fx:id="preparingCostColumn" text="Витрати на підготовку"/>
+                <TableColumn fx:id="overheadColumn" text="Загальновиробничі витрати"/>
+                <TableColumn fx:id="quantityColumn" text="Кількість продукції"/>
+            </columns>
+
+        </TableView>
+    </center>
+
+    <right>
+        <VBox spacing="8">
+
+            <Label text="Назва продукції"/>
+            <TextField fx:id="nameField"/>
+
+            <Label text="Сировина та основні матеріали"/>
+            <TextField fx:id="materialsField"/>
+
+            <Label text="Допоміжні матеріали"/>
+            <TextField fx:id="extraMaterialsField"/>
+
+            <Label text="Зворотні відходи"/>
+            <TextField fx:id="wasteField"/>
+
+            <Label text="Основна з/п (грн)"/>
+            <TextField fx:id="salaryMainField"/>
+
+            <Label text="Додаткова з/п (грн)"/>
+            <TextField fx:id="salaryExtraField"/>
+
+            <Label text="Витрати на підготовку"/>
+            <TextField fx:id="preparingCostField"/>
+
+            <Label text="Загальновиробничі витрати"/>
+            <TextField fx:id="overheadField"/>
+
+            <Label text="Кількість продукції"/>
+            <TextField fx:id="quantityField"/>
+
+            <HBox spacing="10">
+                <Button text="Зберегти"
+                        onAction="#createProduct"/>
+
+                <Button text="Оновити"
+                        onAction="#updateProduct"/>
+
+                <Button text="Видалити"
+                        onAction="#deleteProduct"/>
+            </HBox>
+
+            <Button text="Очистити"
+                    onAction="#clearFields"/>
+
+            <Button text="Зформувати планову калькуляцію"
+                    onAction="#calculate"/>
+
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+        </VBox>
+    </right>
+</BorderPane>

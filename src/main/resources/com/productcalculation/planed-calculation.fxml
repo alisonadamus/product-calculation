@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<BorderPane xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.productcalculation.PlannedCalculationController"
+            stylesheets="@style.css">
+
+    <top>
+        <Label text="Планова калькуляція виробничої собівартості"
+               styleClass="title"/>
+    </top>
+
+    <center>
+        <TableView fx:id="calculationTable">
+            <columns>
+
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox spacing="10">
+            <Button text="Назад"
+                    onAction="#back"/>
+
+            <Button text="Завантажити планову калькуляцію"
+                    onAction="#saveAtExcel"/>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </HBox>
+    </bottom>
+
+</BorderPane>
