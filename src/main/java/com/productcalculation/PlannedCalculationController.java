@@ -4,7 +4,6 @@ import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -44,7 +43,8 @@ public class PlannedCalculationController {
                 new ExpenseRow("Нараховано ЄСВ"),
                 new ExpenseRow("Витрати на підготовку та освоєння виробництва"),
                 new ExpenseRow("Загальновиробничі витрати"),
-                new ExpenseRow("Адміністративні витрати")
+                new ExpenseRow("Адміністративні витрати"),
+                new ExpenseRow("Виробнича собівартість")
         );
 
         calculationTable.setItems(rows);
@@ -57,12 +57,25 @@ public class PlannedCalculationController {
             TableColumn<ExpenseRow, Double> totalCol = new TableColumn<>(product.getName() + " (на випуск)");
 
             unitCol.setCellValueFactory(cellData -> {
-                double value = calculateUnitCost(cellData.getValue(), product);
+                ExpenseRow row = cellData.getValue();
+                double value;
+                if ("Виробнича собівартість".equals(row.getName())) {
+                    value = calculateTotalCostUnit(cellData.getValue(), product);
+                } else {
+                    value = calculateUnitCost(row, product);
+                }
                 return new SimpleDoubleProperty(value).asObject();
             });
 
+
             totalCol.setCellValueFactory(cellData -> {
-                double value = calculateUnitCost(cellData.getValue(), product) * product.getQuantity();
+                ExpenseRow row = cellData.getValue();
+                double value;
+                if ("Виробнича собівартість".equals(row.getName())) {
+                    value = calculateTotalCostUnit(cellData.getValue(), product) * product.getQuantity();
+                } else {
+                    value = calculateUnitCost(row, product) * product.getQuantity();
+                }
                 return new SimpleDoubleProperty(value).asObject();
             });
 
@@ -93,6 +106,15 @@ public class PlannedCalculationController {
             default:
                 return 0;
         }
+    }
+
+    private double calculateTotalCostUnit(ExpenseRow row, Product product) {
+        return product.getSalaryMain()
+                + product.getSalaryExtra()
+                + (product.getSalaryMain() + product.getSalaryExtra()) * 0.22
+                + product.getSalaryMain() * 2.0
+                + product.getOverhead()
+                + product.getSalaryMain() * 1.2;
     }
 
     @FXML
